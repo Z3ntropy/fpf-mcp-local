@@ -1,0 +1,7 @@
+# This recipe repo intentionally contains NO upstream code.
+# The generated local instance and its dependencies stay out of git.
+fpf-local-instance/
+*-instance/
+*.UPSTREAM_SHA.txt
+node_modules/
+.DS_Store

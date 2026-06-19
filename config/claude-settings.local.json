@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__fpf_reference_local__ask_fpf",
+      "mcp__fpf_reference_local__search_fpf",
+      "mcp__fpf_reference_local__get_fpf_index_status"
+    ]
+  },
+  "disabledMcpjsonServers": ["fpf_reference"],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__fpf_reference__",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Hosted FPF endpoint is not permitted in this local-only deployment; use fpf_reference_local.\"}}'"
+          }
+        ]
+      }
+    ]
+  }
+}
